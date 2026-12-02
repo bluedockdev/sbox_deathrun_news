@@ -144,6 +144,43 @@
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
     }
 
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: clamp(10px, 2vh, 18px);
+      padding: clamp(8px, 1.2vh, 12px) clamp(16px, 2.2vw, 24px);
+      border-radius: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: clamp(12px, 1.3vw, 15px);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(255, 94, 58, 0.35);
+      transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .hero-btn:hover {
+      background: #ff7150;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(255, 94, 58, 0.5);
+    }
+
+    .hero-btn:active {
+      transform: translateY(0);
+    }
+
+    .hero-btn svg {
+      width: 1em;
+      height: 1em;
+      stroke: currentColor;
+      stroke-width: 2.4;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     /* Navigation arrows */
     .nav-btn {
       position: absolute;
@@ -265,8 +302,41 @@
 <body>
   <main class="carousel" id="newsCarousel" aria-label="Game News">
     <div class="slides">
-      <!-- Slide 1 -->
+      <!-- Slide 1: Atomic Warfare -->
       <article class="slide is-active">
+        <img
+          class="slide-image"
+          src="images/atomic-warfare.jpg"
+          alt="Atomic Warfare Deathrun map thumbnail"
+          style="object-position: center 45%;"
+        />
+        <div class="slide-content">
+          <div class="slide-meta">
+            <span class="slide-tag">Workshop Map</span>
+            <span class="slide-date">Deathrun</span>
+          </div>
+          <h1 class="slide-title">Atomic Warfare</h1>
+          <p class="slide-text">
+            Navigate industrial concrete traps and high-stakes jumps in Atomic
+            Warfare. Subscribe on the Steam Workshop to play it in-game.
+          </p>
+          <a
+            class="hero-btn"
+            href="https://steamcommunity.com/sharedfiles/filedetails/?id=3849489196"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Subscribe
+          </a>
+        </div>
+      </article>
+
+      <!-- Slide 2 -->
+      <article class="slide">
         <img
           class="slide-image"
           src="images/placeholder-1.svg"
@@ -285,7 +355,7 @@
         </div>
       </article>
 
-      <!-- Slide 2 -->
+      <!-- Slide 3 -->
       <article class="slide">
         <img
           class="slide-image"
@@ -305,7 +375,7 @@
         </div>
       </article>
 
-      <!-- Slide 3 -->
+      <!-- Slide 4 -->
       <article class="slide">
         <img
           class="slide-image"
