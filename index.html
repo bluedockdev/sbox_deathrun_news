@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deathrun News</title>
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --text: #f4f6fa;
+      --text-muted: rgba(244, 246, 250, 0.8);
+      --accent: #ff5e3a;
+      --control-bg: rgba(12, 15, 20, 0.55);
+      --control-bg-hover: rgba(12, 15, 20, 0.85);
+      --slide-duration: 6000ms;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+        Ubuntu, Cantarell, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .carousel {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .slides {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 550ms ease;
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 1;
+    }
+
+    .slide-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.04);
+      transition: transform 6500ms ease-out;
+    }
+
+    .slide.is-active .slide-image {
+      transform: scale(1);
+    }
+
+    /* Dark gradient scrim so text stays readable on any image */
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top, rgba(8, 10, 14, 0.92) 0%, rgba(8, 10, 14, 0.45) 45%, rgba(8, 10, 14, 0.1) 100%),
+        linear-gradient(to right, rgba(8, 10, 14, 0.7) 0%, rgba(8, 10, 14, 0) 65%);
+      pointer-events: none;
+    }
+
+    .slide-content {
+      position: absolute;
+      left: clamp(16px, 4vw, 48px);
+      right: clamp(16px, 4vw, 48px);
+      bottom: clamp(34px, 6vh, 60px);
+      z-index: 2;
+      max-width: 680px;
+      transform: translateY(10px);
+      opacity: 0;
+      transition: transform 450ms ease 120ms, opacity 450ms ease 120ms;
+    }
+
+    .slide.is-active .slide-content {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .slide-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: clamp(6px, 1.2vh, 12px);
+    }
+
+    .slide-tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: clamp(10px, 1.2vw, 12px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .slide-date {
+      font-size: clamp(11px, 1.2vw, 13px);
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .slide-title {
+      font-size: clamp(20px, 3.6vw, 44px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: clamp(6px, 1.2vh, 12px);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+    }
+
+    .slide-text {
+      font-size: clamp(12px, 1.5vw, 17px);
+      line-height: 1.45;
+      color: var(--text-muted);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Navigation arrows */
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: clamp(32px, 4vw, 44px);
+      height: clamp(32px, 4vw, 44px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 50%;
+      background: var(--control-bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 200ms ease, background 180ms ease, transform 180ms ease;
+      backdrop-filter: blur(6px);
+    }
+
+    .carousel:hover .nav-btn,
+    .carousel:focus-within .nav-btn {
+      opacity: 1;
+    }
+
+    .nav-btn:hover {
+      background: var(--control-bg-hover);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .nav-btn:active {
+      transform: translateY(-50%) scale(0.96);
+    }
+
+    .nav-prev {
+      left: clamp(10px, 2vw, 20px);
+    }
+
+    .nav-next {
+      right: clamp(10px, 2vw, 20px);
+    }
+
+    .nav-btn svg {
+      width: 50%;
+      height: 50%;
+      stroke: currentColor;
+      stroke-width: 2.4;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Pagination dots */
+    .dots {
+      position: absolute;
+      left: clamp(16px, 4vw, 48px);
+      bottom: clamp(12px, 2.2vh, 22px);
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: width 250ms ease, background 250ms ease;
+    }
+
+    .dot:hover {
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .dot.is-active {
+      width: 26px;
+      background: var(--accent);
+    }
+
+    /* Bottom progress bar */
+    .progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      z-index: 4;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+    }
+
+    .progress-fill.is-running {
+      animation: progress var(--slide-duration) linear forwards;
+    }
+
+    .carousel.is-paused .progress-fill.is-running {
+      animation-play-state: paused;
+    }
+
+    @keyframes progress {
+      from {
+        width: 0%;
+      }
+      to {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="carousel" id="newsCarousel" aria-label="Game News">
+    <div class="slides">
+      <!-- Slide 1 -->
+      <article class="slide is-active">
+        <img
+          class="slide-image"
+          src="images/placeholder-1.svg"
+          alt="Season 2 Trap Overhaul placeholder art"
+        />
+        <div class="slide-content">
+          <div class="slide-meta">
+            <span class="slide-tag">Update</span>
+            <span class="slide-date">Patch 1.4</span>
+          </div>
+          <h1 class="slide-title">Trap Overhaul &amp; Movement Tuning</h1>
+          <p class="slide-text">
+            Fresh physics-based traps, crisper trigger timing for Death, and smoother
+            bunny-hop momentum across every course.
+          </p>
+        </div>
+      </article>
+
+      <!-- Slide 2 -->
+      <article class="slide">
+        <img
+          class="slide-image"
+          src="images/placeholder-2.svg"
+          alt="Temple of Doom new map placeholder art"
+        />
+        <div class="slide-content">
+          <div class="slide-meta">
+            <span class="slide-tag" style="background: #12b886;">New Map</span>
+            <span class="slide-date">Now In Rotation</span>
+          </div>
+          <h1 class="slide-title">Temple of Doom</h1>
+          <p class="slide-text">
+            Sprint past swinging blades, collapsing stone bridges, and hidden
+            shortcuts in our latest community-built arena.
+          </p>
+        </div>
+      </article>
+
+      <!-- Slide 3 -->
+      <article class="slide">
+        <img
+          class="slide-image"
+          src="images/placeholder-3.svg"
+          alt="Weekend Double XP Event placeholder art"
+        />
+        <div class="slide-content">
+          <div class="slide-meta">
+            <span class="slide-tag" style="background: #f59f00;">Event</span>
+            <span class="slide-date">This Weekend</span>
+          </div>
+          <h1 class="slide-title">Double XP Weekend</h1>
+          <p class="slide-text">
+            Earn 2x XP on every completed run and unlock limited-time runner trails
+            all weekend long.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <button class="nav-btn nav-prev" type="button" aria-label="Previous slide">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <button class="nav-btn nav-next" type="button" aria-label="Next slide">
+      <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"></polyline></svg>
+    </button>
+
+    <div class="dots" role="tablist" aria-label="Select news slide"></div>
+
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const SLIDE_INTERVAL_MS = 6000;
+
+      const carousel = document.getElementById("newsCarousel");
+      carousel.style.setProperty("--slide-duration", `${SLIDE_INTERVAL_MS}ms`);
+      const slides = Array.from(carousel.querySelectorAll(".slide"));
+      const dotsContainer = carousel.querySelector(".dots");
+      const prevBtn = carousel.querySelector(".nav-prev");
+      const nextBtn = carousel.querySelector(".nav-next");
+      const progressFill = document.getElementById("progressFill");
+
+      let current = 0;
+      let timerId = null;
+      let isPaused = false;
+      let remainingMs = SLIDE_INTERVAL_MS;
+      let startedAt = 0;
+
+      // Build pagination dots from slides
+      const dots = slides.map((_, index) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot" + (index === 0 ? " is-active" : "");
+        dot.setAttribute("aria-label", `Go to slide ${index + 1}`);
+        dot.addEventListener("click", () => goTo(index));
+        dotsContainer.appendChild(dot);
+        return dot;
+      });
+
+      function restartProgressBar() {
+        progressFill.classList.remove("is-running");
+        void progressFill.offsetWidth; // force reflow to restart animation
+        progressFill.classList.add("is-running");
+      }
+
+      function scheduleNext(delay) {
+        clearTimeout(timerId);
+        remainingMs = delay;
+        startedAt = performance.now();
+        if (!isPaused) {
+          timerId = setTimeout(() => goTo(current + 1), remainingMs);
+        }
+      }
+
+      function goTo(index) {
+        const nextIndex = (index + slides.length) % slides.length;
+        slides[current].classList.remove("is-active");
+        dots[current].classList.remove("is-active");
+
+        current = nextIndex;
+        slides[current].classList.add("is-active");
+        dots[current].classList.add("is-active");
+
+        restartProgressBar();
+        scheduleNext(SLIDE_INTERVAL_MS);
+      }
+
+      prevBtn.addEventListener("click", () => goTo(current - 1));
+      nextBtn.addEventListener("click", () => goTo(current + 1));
+
+      carousel.addEventListener("mouseenter", () => {
+        isPaused = true;
+        carousel.classList.add("is-paused");
+        clearTimeout(timerId);
+        remainingMs = Math.max(0, remainingMs - (performance.now() - startedAt));
+      });
+
+      carousel.addEventListener("mouseleave", () => {
+        if (!isPaused) return;
+        isPaused = false;
+        carousel.classList.remove("is-paused");
+        startedAt = performance.now();
+        timerId = setTimeout(() => goTo(current + 1), remainingMs);
+      });
+
+      window.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") goTo(current - 1);
+        if (event.key === "ArrowRight") goTo(current + 1);
+      });
+
+      // Start initial cycle
+      restartProgressBar();
+      scheduleNext(SLIDE_INTERVAL_MS);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#132a24"/>
+      <stop offset="55%" stop-color="#1e4d40"/>
+      <stop offset="100%" stop-color="#0b1715"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="70%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#38d9a9" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#38d9a9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg2)"/>
+  <rect width="1280" height="720" fill="url(#glow2)"/>
+  <g fill="#ffffff" fill-opacity="0.06">
+    <polygon points="620,720 880,220 1140,720"/>
+    <polygon points="820,720 1040,300 1260,720"/>
+    <polygon points="440,720 680,340 920,720"/>
+  </g>
+  <g stroke="#38d9a9" stroke-opacity="0.18" stroke-width="2" fill="none">
+    <rect x="760" y="150" width="240" height="240" transform="rotate(45 880 270)"/>
+    <rect x="795" y="185" width="170" height="170" transform="rotate(45 880 270)"/>
+  </g>
+  <text x="1220" y="64" text-anchor="end" font-family="system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="2" fill="#ffffff" fill-opacity="0.3">PLACEHOLDER 1280x720</text>
+</svg>
