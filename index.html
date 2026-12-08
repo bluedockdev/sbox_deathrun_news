@@ -81,6 +81,7 @@
       position: absolute;
       inset: 0;
       background:
+        linear-gradient(to bottom, rgba(8, 10, 14, 0.5) 0%, rgba(8, 10, 14, 0) 28%),
         linear-gradient(to top, rgba(8, 10, 14, 0.92) 0%, rgba(8, 10, 14, 0.45) 45%, rgba(8, 10, 14, 0.1) 100%),
         linear-gradient(to right, rgba(8, 10, 14, 0.7) 0%, rgba(8, 10, 14, 0) 65%);
       pointer-events: none;
@@ -90,7 +91,7 @@
       position: absolute;
       left: clamp(16px, 4vw, 48px);
       right: clamp(16px, 4vw, 48px);
-      bottom: clamp(54px, 8.5vh, 76px);
+      bottom: clamp(18px, 3.2vh, 32px);
       z-index: 2;
       max-width: 680px;
       transform: translateY(10px);
@@ -120,10 +121,13 @@
     }
 
     .hero-btn {
+      position: absolute;
+      top: clamp(14px, 2.4vh, 24px);
+      left: clamp(16px, 4vw, 48px);
+      z-index: 3;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      margin-top: clamp(10px, 2vh, 18px);
       padding: clamp(8px, 1.2vh, 12px) clamp(16px, 2.2vw, 24px);
       border-radius: 6px;
       background: var(--accent);
@@ -156,11 +160,11 @@
       stroke-linejoin: round;
     }
 
-    /* Bottom-left controls (arrows + pagination dots) */
+    /* Top-right controls (arrows + pagination dots) */
     .controls {
       position: absolute;
-      left: clamp(16px, 4vw, 48px);
-      bottom: clamp(14px, 2.4vh, 24px);
+      top: clamp(14px, 2.4vh, 24px);
+      right: clamp(16px, 4vw, 48px);
       z-index: 3;
       display: flex;
       align-items: center;
@@ -220,7 +224,8 @@
       border-radius: 999px;
       border: none;
       padding: 0;
-      background: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
       cursor: pointer;
       transition: width 250ms ease, background 250ms ease;
     }
@@ -279,20 +284,20 @@
           src="images/collection.jpg"
           alt="Deathrun Steam Workshop map collection"
         />
+        <a class="hero-btn" href="#workshop:3847187441">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          View Collection
+        </a>
         <div class="slide-content">
           <h1 class="slide-title">Steam Workshop Map Collection</h1>
           <p class="slide-text">
             Browse and subscribe to the full Deathrun map collection on the
             Steam Workshop to play all community maps in-game.
           </p>
-          <a class="hero-btn" href="#workshop:3847187441">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-              <polyline points="15 3 21 3 21 9"></polyline>
-              <line x1="10" y1="14" x2="21" y2="3"></line>
-            </svg>
-            View Collection
-          </a>
         </div>
       </article>
 
