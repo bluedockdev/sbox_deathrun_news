@@ -12,7 +12,7 @@
       --accent: #ff5e3a;
       --control-bg: rgba(12, 15, 20, 0.55);
       --control-bg-hover: rgba(12, 15, 20, 0.85);
-      --slide-duration: 6000ms;
+      --slide-duration: 12000ms;
     }
 
     * {
@@ -68,7 +68,7 @@
       object-fit: cover;
       display: block;
       transform: scale(1.04);
-      transition: transform 6500ms ease-out;
+      transition: transform 12500ms ease-out;
     }
 
     .slide.is-active .slide-image {
@@ -367,7 +367,7 @@
 
   <script>
     (() => {
-      const SLIDE_INTERVAL_MS = 6000;
+      const SLIDE_INTERVAL_MS = 12000;
 
       const carousel = document.getElementById("newsCarousel");
       carousel.style.setProperty("--slide-duration", `${SLIDE_INTERVAL_MS}ms`);
